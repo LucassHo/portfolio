@@ -1,0 +1,103 @@
+{
+  "personal": {
+    "fullName": "Lok To (Lucas) Ho",
+    "shortName": "Lucas Ho",
+    "title": "Developer & Data Scientist",
+    "subTitle": "Computer Science & Data Science at UBC",
+    "email": "holokto@gmail.com",
+    "phone": "+1 (236) 412-2742",
+    "linkedin": "https://linkedin.com/in/lok-to-ho-a78178330",
+    "github": "https://github.com/LucassHo",
+    "location": "Vancouver, BC"
+  },
+  "education": [
+    {
+      "institution": "University of British Columbia",
+      "location": "Vancouver, BC",
+      "period": "2022 – 2026",
+      "degree": "Bachelor of Science",
+      "major": "Computer Science",
+      "minor": "Data Science",
+      "gpa": "3.85 / 4.33",
+      "interests": [
+        "Data Management and Analysis",
+        "Machine Learning and Algorithms"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp-ubc-bolt",
+      "company": "UBC BOLT",
+      "location": "Vancouver, BC",
+      "role": "Developer + Case Developer",
+      "period": "Sep. 2025 – Present",
+      "tags": ["React", "TypeScript", "SQL", "Data Pipeline"],
+      "bullets": [
+        "Engineered high-fidelity business datasets for case competitions, simulating complex corporate challenges to evaluate candidate proficiency in business analytics and data-driven strategy.",
+        "Collaborated with cross-functional teams to deploy scalable case study infrastructures used by hundreds of participants.",
+        "Optimized platform performance by refining React front-end components and orchestrating efficient SQL queries, resulting in measurable improvements in data retrieval speed and UI responsiveness."
+      ]
+    },
+    {
+      "id": "exp-msolution",
+      "company": "mSolution",
+      "location": "Hong Kong",
+      "role": "Data Scientist",
+      "period": "Jun. 2022 – Jul. 2022",
+      "tags": ["Computer Vision", "Deep Learning", "Python", "Data Preprocessing"],
+      "bullets": [
+        "Developed real-time monitoring solutions using Computer Vision (CV) to automate manual inspection tasks, significantly reducing human error in client tracking systems.",
+        "Assisted the data pre-processing pipeline, including image annotation and cleaning, to improve model accuracy during the training of deep learning architectures.",
+        "Evaluated model performance using precision-recall metrics and fine-tuned hyper-parameters to meet specific client cost-efficiency and hardware constraints."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj-mangify",
+      "title": "Mangify: AI-powered Novel-to-Manga Generator",
+      "category": "Generative AI, NLP",
+      "tags": ["LLMs", "Diffusion Models", "Python", "Full-Stack", "Multi-stage NLP"],
+      "bullets": [
+        "Developed a full-stack generative AI platform that automates the transformation of textual prose into sequential manga panels using LLMs and Diffusion models.",
+        "Implemented a multi-stage NLP pipeline for entity extraction and sentiment analysis to generate context-aware image prompts for characters, actions, and dialogue.",
+        "Engineered character-consistency logic via LoRA or Seed-tracking to ensure visual continuity across generated storyboards."
+      ],
+      "link": "https://github.com/LucassHo/Mangify"
+    },
+    {
+      "id": "proj-cardiovascular",
+      "title": "Predicting Cardiovascular Health Interest Using Machine Learning",
+      "category": "Machine Learning, Data Science, SQL",
+      "tags": ["Machine Learning", "SHAP", "Random Forest", "XGBoost", "Python"],
+      "bullets": [
+        "Developed a predictive ML framework to analyze regional cardiovascular health interests by integrating large-scale CDC health datasets with Google Trends API data.",
+        "Performed rigorous feature engineering and utilized SHAP (Explainable AI) to identify obesity prevalence and smoking rates as the primary predictors of public health search behavior.",
+        "Achieved high model robustness by benchmarking Random Forest and XGBoost architectures, optimizing for R-squared and MAE metrics."
+      ],
+      "link": "https://github.com/LucassHo/Cardiovascular-Research"
+    },
+    {
+      "id": "proj-case-comp",
+      "title": "UBC Bolt FirstByte Case Competition",
+      "category": "Data Analytics, Presentation",
+      "tags": ["Data Analytics", "Statistical Visualization", "Business Strategy"],
+      "bullets": [
+        "Awarded Best Data Analytics Award for delivering actionable insights on a real-world business dataset through advanced statistical visualization and trend analysis.",
+        "Presented strategic recommendations to a panel of industry professionals, translating complex data findings into high-level business value propositions."
+      ],
+      "link": "https://github.com/LucassHo"
+    }
+  ],
+  "skills": {
+    "programming": ["Python", "TypeScript", "R", "SQL", "C++", "HTML"],
+    "languages": [
+      { "name": "English", "proficiency": "Fluent" },
+      { "name": "Cantonese", "proficiency": "Native" },
+      { "name": "Mandarin", "proficiency": "Fluent" },
+      { "name": "Japanese", "proficiency": "Elementary" }
+    ],
+    "interests": ["Machine learning", "Data analysis", "Data Management", "Algorithms", "Full-Stack"]
+  }
+}

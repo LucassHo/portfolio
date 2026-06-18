@@ -6,7 +6,7 @@ import ProjectsShowcase from "./components/ProjectsShowcase";
 import SkillsCloud from "./components/SkillsCloud";
 import ContactForm from "./components/ContactForm";
 import { Linkedin, Github, Mail, ArrowUp } from "lucide-react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { personal } from "./data/portfolio.json";
 
 export default function App() {
@@ -23,6 +23,7 @@ export default function App() {
   });
 
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   // Sync dark class list on change
   useEffect(() => {
@@ -45,7 +46,7 @@ export default function App() {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: shouldReduceMotion ? "auto" : "smooth" });
   };
 
   return (
@@ -126,10 +127,10 @@ export default function App() {
           <motion.button
             id="scroll-to-top-btn"
             onClick={scrollToTop}
-            initial={{ opacity: 0, scale: 0.8, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.8, y: 10 }}
-            className="fixed bottom-6 right-6 p-2.5 rounded-xl bg-teal-500 hover:bg-teal-600 text-white shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer z-50"
+            initial={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.8, y: 10 }}
+            animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, scale: 1, y: 0 }}
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.8, y: 10 }}
+            className="fixed bottom-6 right-6 inline-flex items-center justify-center min-h-11 min-w-11 rounded-xl bg-teal-500 hover:bg-teal-600 text-white shadow-md hover:shadow-lg transition-all active:scale-95 cursor-pointer z-50"
             title="Scroll back to top"
           >
             <ArrowUp size={16} />

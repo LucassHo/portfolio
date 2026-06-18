@@ -1,8 +1,10 @@
 import { experience } from "../data/portfolio.json";
 import { Briefcase, Calendar, MapPin } from "lucide-react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 export default function ExperienceTimeline() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <section id="experience" className="py-16 md:py-24 border-t border-gray-100 dark:border-neutral-800/80 bg-neutral-50/35 dark:bg-neutral-900/10">
       <div className="max-w-4xl mx-auto px-6">
@@ -25,10 +27,10 @@ export default function ExperienceTimeline() {
               key={exp.id || idx}
               id={`exp-card-${exp.id}`}
               className="relative"
-              initial={{ opacity: 0, x: -15 }}
+              initial={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -15 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.3, delay: idx * 0.05 }}
+              transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.3, delay: idx * 0.05 }}
             >
               {/* Timeline Node Point */}
               <span className="absolute -left-[41px] top-1.5 w-[18px] h-[18px] rounded-full flex items-center justify-between border-4 bg-white dark:bg-neutral-950 border-teal-500 transition-colors" />
@@ -56,7 +58,7 @@ export default function ExperienceTimeline() {
               </div>
 
               {/* Bullet Descriptions */}
-              <ul className="mt-4 space-y-2.5 text-sm text-gray-655 dark:text-gray-300 leading-relaxed list-none pl-0">
+              <ul className="mt-4 space-y-2.5 text-sm text-gray-600 dark:text-gray-300 leading-relaxed list-none pl-0">
                 {exp.bullets.map((bullet, bIdx) => (
                   <li key={bIdx} className="relative pl-6 flex items-start gap-1">
                     <span className="absolute left-0 top-2 w-1.5 h-1.5 rounded-full bg-teal-500" />
@@ -70,7 +72,7 @@ export default function ExperienceTimeline() {
                 {exp.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md border bg-gray-50 dark:bg-neutral-900 text-gray-550 dark:text-gray-400 border-gray-200/40 dark:border-neutral-800/60"
+                    className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md border bg-gray-50 dark:bg-neutral-900 text-gray-500 dark:text-gray-400 border-gray-200/40 dark:border-neutral-800/60"
                   >
                     {tag}
                   </span>

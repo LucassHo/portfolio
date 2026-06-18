@@ -131,7 +131,7 @@ export default function ContactForm() {
           {/* Pitch Info Left Block */}
           <div className="md:col-span-5 space-y-6">
             <div className="bg-teal-500/5 dark:bg-teal-500/5 border border-teal-500/10 dark:border-teal-400/10 p-6 rounded-2xl space-y-4">
-              <h3 className="text-sm font-bold text-teal-650 dark:text-teal-400 font-mono uppercase tracking-wider">Hiring Quickspecs</h3>
+              <h3 className="text-sm font-bold text-teal-600 dark:text-teal-400 font-mono uppercase tracking-wider">Hiring Quickspecs</h3>
               <p className="text-xs text-gray-600 dark:text-gray-300 leading-relaxed">
                 Currently located in <strong>Vancouver, BC</strong> (Open to global remote contracts, hybrid arrangements inside Vancouver BC or co-op relocation terms).
               </p>
@@ -168,7 +168,7 @@ export default function ContactForm() {
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
-                  className="bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-250/50 dark:border-emerald-900/30 p-8 rounded-2xl text-center space-y-4"
+                  className="bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200/50 dark:border-emerald-900/30 p-8 rounded-2xl text-center space-y-4"
                 >
                   <div className="flex justify-center">
                     <span className="p-3 bg-emerald-500/10 dark:bg-emerald-500/20 rounded-full text-emerald-600 dark:text-emerald-400">
@@ -178,7 +178,7 @@ export default function ContactForm() {
                   
                   <div className="space-y-2">
                     <h3 className="text-base font-bold text-emerald-800 dark:text-emerald-400">Message Dispatched Securely!</h3>
-                    <p className="text-xs text-emerald-700/80 dark:text-emerald-350 max-w-sm mx-auto leading-relaxed">
+                    <p className="text-xs text-emerald-700/80 dark:text-emerald-300 max-w-sm mx-auto leading-relaxed">
                       Thank you! Your message payload has been generated and appended. It is logged below under "My Submissions Archive" for verification.
                     </p>
                   </div>
@@ -186,7 +186,7 @@ export default function ContactForm() {
                   <button
                     id="btn-back-to-form"
                     onClick={() => { setSubmitSuccess(false); setShowInquiryLogs(true); }}
-                    className="inline-flex items-center gap-1.5 px-4.5 py-2 rounded-xl bg-emerald-650 hover:bg-emerald-700 text-white dark:bg-emerald-800 dark:hover:bg-emerald-750 text-xs font-semibold shadow-xs hover:shadow-xs transition-all cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-emerald-800 dark:hover:bg-emerald-700 text-xs font-semibold shadow-xs hover:shadow-xs transition-all cursor-pointer"
                   >
                     Send Another message
                   </button>
@@ -215,7 +215,7 @@ export default function ContactForm() {
                       className={`w-full text-xs bg-white dark:bg-neutral-900 border rounded-xl px-4 py-3 outline-hidden focus:border-teal-500 dark:focus:border-teal-500 font-medium transition-colors ${
                         errors.name 
                           ? "border-red-400 dark:border-red-900 bg-red-50/10" 
-                          : "border-gray-250 dark:border-neutral-800 text-gray-800 dark:text-white"
+                          : "border-gray-200 dark:border-neutral-800 text-gray-800 dark:text-white"
                       }`}
                     />
                     {errors.name && (
@@ -240,7 +240,7 @@ export default function ContactForm() {
                       className={`w-full text-xs bg-white dark:bg-neutral-900 border rounded-xl px-4 py-3 outline-hidden focus:border-teal-500 dark:focus:border-teal-500 font-medium transition-colors ${
                         errors.email 
                           ? "border-red-400 dark:border-red-900 bg-red-50/10" 
-                          : "border-gray-250 dark:border-neutral-800 text-gray-800 dark:text-white"
+                          : "border-gray-200 dark:border-neutral-800 text-gray-800 dark:text-white"
                       }`}
                     />
                     {errors.email && (
@@ -260,7 +260,7 @@ export default function ContactForm() {
                       id="inquiry-subject"
                       value={subject}
                       onChange={(e) => setSubject(e.target.value)}
-                      className="w-full text-xs bg-white dark:bg-neutral-900 border border-gray-250 dark:border-neutral-800 rounded-xl px-4 py-3 pointer-events-auto outline-hidden focus:border-teal-500 dark:focus:border-teal-500 font-medium text-gray-800 dark:text-white cursor-pointer"
+                      className="w-full text-xs bg-white dark:bg-neutral-900 border border-gray-200 dark:border-neutral-800 rounded-xl px-4 py-3 pointer-events-auto outline-hidden focus:border-teal-500 dark:focus:border-teal-500 font-medium text-gray-800 dark:text-white cursor-pointer"
                     >
                       <option value="Collaboration / Project Proposal">Collaboration / Project Proposal</option>
                       <option value="Full-time Work Offer">Full-time Offer</option>
@@ -283,7 +283,7 @@ export default function ContactForm() {
                       className={`w-full text-xs bg-white dark:bg-neutral-900 border rounded-xl px-4 py-3 outline-hidden focus:border-teal-500 dark:focus:border-teal-500 font-medium transition-colors ${
                         errors.message 
                           ? "border-red-400 dark:border-red-900 bg-red-50/10" 
-                          : "border-gray-250 dark:border-neutral-800 text-gray-800 dark:text-white"
+                          : "border-gray-200 dark:border-neutral-800 text-gray-800 dark:text-white"
                       }`}
                     />
                     {errors.message && (
@@ -314,12 +314,12 @@ export default function ContactForm() {
         </div>
 
         {/* Local Sandboxed Database Archive */}
-        <div className="mt-16 pt-8 border-t border-gray-250/20 dark:border-neutral-800/40">
+        <div className="mt-16 pt-8 border-t border-gray-200/20 dark:border-neutral-800/40">
           <div className="flex items-center justify-between mb-4">
             <button
               id="toggle-submissions-btn"
               onClick={() => setShowInquiryLogs(!showInquiryLogs)}
-              className="text-xs font-mono font-bold text-gray-450 hover:text-gray-800 dark:hover:text-gray-200 transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="text-xs font-mono font-bold text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <Clock size={12} />
               {showInquiryLogs ? "Hide" : "Show"} My Submissions Archive ({inquiries.length})
@@ -329,7 +329,7 @@ export default function ContactForm() {
               <button
                 id="clear-submissions-btn"
                 onClick={handleClearAllInquiries}
-                className="text-[10px] font-mono text-red-500 hover:text-red-650 hover:underline flex items-center gap-1 cursor-pointer"
+                className="text-[10px] font-mono text-red-500 hover:text-red-600 hover:underline flex items-center gap-1 cursor-pointer"
               >
                 <Trash2 size={10} />
                 Reset Sandbox Logs
@@ -347,7 +347,7 @@ export default function ContactForm() {
                 className="overflow-hidden space-y-3"
               >
                 {inquiries.length === 0 ? (
-                  <p className="text-xs text-gray-400 italic py-2 bg-gray-50/50 dark:bg-neutral-900/40 border border-gray-100 dark:border-neutral-850/50 px-4 rounded-xl text-center">
+                  <p className="text-xs text-gray-400 italic py-2 bg-gray-50/50 dark:bg-neutral-900/40 border border-gray-100 dark:border-neutral-800/50 px-4 rounded-xl text-center">
                     No submitted inquiries logged in local cache yet. Use the form above to post one!
                   </p>
                 ) : (

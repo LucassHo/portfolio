@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { personal } from "../data/portfolio.json";
 import { Mail, Phone, MapPin, Linkedin, Github, Sun, Moon, ArrowDown } from "lucide-react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import lucasPortrait from "../assets/images/Lucas.jpg"
 
 interface HeaderProps {
@@ -11,6 +11,7 @@ interface HeaderProps {
 
 export default function Header({ darkMode, setDarkMode }: HeaderProps) {
   const [scrolled, setScrolled] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -45,8 +46,8 @@ export default function Header({ darkMode, setDarkMode }: HeaderProps) {
           <motion.a 
             id="nav-logo-link"
             href="#"
-            className="font-mono text-sm font-semibold tracking-wider text-gray-300 dark:text-gray-150 flex items-center gap-1.5"
-            whileHover={{ scale: 1.02 }}
+            className="font-mono text-sm font-semibold tracking-wider text-gray-700 dark:text-gray-200 flex items-center gap-1.5"
+            whileHover={shouldReduceMotion ? undefined : { scale: 1.02 }}
           >
             <span className="w-2.5 h-2.5 rounded-full bg-teal-500 animate-pulse"></span>
             LUCAS HO
@@ -71,7 +72,7 @@ export default function Header({ darkMode, setDarkMode }: HeaderProps) {
             <button
               id="dark-mode-toggle"
               onClick={() => setDarkMode(!darkMode)}
-              className="p-1.5 rounded-lg border border-gray-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-neutral-800 transition-all active:scale-95 cursor-pointer"
+              className="inline-flex items-center justify-center min-h-11 min-w-11 rounded-lg border border-gray-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-neutral-800 transition-all active:scale-95 cursor-pointer"
               aria-label="Toggle Dark Mode"
             >
               {darkMode ? <Sun size={15} /> : <Moon size={15} />}
@@ -118,7 +119,7 @@ export default function Header({ darkMode, setDarkMode }: HeaderProps) {
           </div>
 
           {/* Quick Contact & Profile Block */}
-          <div className="w-full md:w-[320px] bg-gray-50 dark:bg-neutral-900 p-6 rounded-2xl dark:border-neutral-850 shadow-sm flex flex-col justify-between space-y-6">
+          <div className="w-full md:w-[320px] bg-gray-50 dark:bg-neutral-900 p-6 rounded-2xl dark:border-neutral-800 shadow-sm flex flex-col justify-between space-y-6">
             <div className="space-y-6">
               <div id="hero-avatar-image-container" className="relative group/avatar overflow-hidden rounded-xl border border-gray-200/60 dark:border-neutral-800">
                 <img 
@@ -140,7 +141,7 @@ export default function Header({ darkMode, setDarkMode }: HeaderProps) {
                   href={`mailto:${personal.email}`} 
                   className="flex items-center gap-3 text-xs text-gray-600 hover:text-teal-600 dark:text-gray-400 dark:hover:text-teal-400 transition-colors group"
                 >
-                  <span className="p-2 rounded-lg bg-white dark:bg-neutral-850 border border-gray-200/50 dark:border-neutral-800 group-hover:border-teal-300 dark:group-hover:border-teal-900 transition-colors">
+                  <span className="p-2 rounded-lg bg-white dark:bg-neutral-800 border border-gray-200/50 dark:border-neutral-800 group-hover:border-teal-300 dark:group-hover:border-teal-900 transition-colors">
                     <Mail size={13} className="text-gray-400 dark:text-gray-500" />
                   </span>
                   <span>{personal.email}</span>
@@ -151,14 +152,14 @@ export default function Header({ darkMode, setDarkMode }: HeaderProps) {
                   href={`tel:${personal.phone}`} 
                   className="flex items-center gap-3 text-xs text-gray-600 hover:text-teal-600 dark:text-gray-400 dark:hover:text-teal-400 transition-colors group"
                 >
-                  <span className="p-2 rounded-lg bg-white dark:bg-neutral-850 border border-gray-200/50 dark:border-neutral-800 group-hover:border-teal-300 dark:group-hover:border-teal-900 transition-colors">
+                  <span className="p-2 rounded-lg bg-white dark:bg-neutral-800 border border-gray-200/50 dark:border-neutral-800 group-hover:border-teal-300 dark:group-hover:border-teal-900 transition-colors">
                     <Phone size={13} className="text-gray-400 dark:text-gray-500" />
                   </span>
                   <span>{personal.phone}</span>
                 </a>
 
                 <div className="flex items-center gap-3 text-xs text-gray-600 dark:text-gray-400">
-                  <span className="p-2 rounded-lg bg-white dark:bg-neutral-850 border border-gray-200/50 dark:border-neutral-800">
+                  <span className="p-2 rounded-lg bg-white dark:bg-neutral-800 border border-gray-200/50 dark:border-neutral-800">
                     <MapPin size={13} className="text-gray-400 dark:text-gray-500" />
                   </span>
                   <span>{personal.location}</span>
@@ -174,7 +175,7 @@ export default function Header({ darkMode, setDarkMode }: HeaderProps) {
                   href={personal.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-2 rounded-lg bg-gray-50 hover:bg-blue-50 dark:bg-neutral-800 dark:hover:bg-blue-950/40 border border-gray-200 dark:border-neutral-700 text-gray-600 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400 transition-all cursor-pointer flex items-center justify-center"
+                  className="min-h-11 min-w-11 rounded-lg bg-gray-50 hover:bg-blue-50 dark:bg-neutral-800 dark:hover:bg-blue-950/40 border border-gray-200 dark:border-neutral-700 text-gray-600 hover:text-blue-600 dark:text-gray-400 dark:hover:text-blue-400 transition-all cursor-pointer flex items-center justify-center"
                   title="LinkedIn Profile"
                 >
                   <Linkedin size={14} />
@@ -184,7 +185,7 @@ export default function Header({ darkMode, setDarkMode }: HeaderProps) {
                   href={personal.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-2 rounded-lg bg-gray-50 hover:bg-gray-100 dark:bg-neutral-800 dark:hover:bg-neutral-700/60 border border-gray-200 dark:border-neutral-700 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-all cursor-pointer flex items-center justify-center"
+                  className="min-h-11 min-w-11 rounded-lg bg-gray-50 hover:bg-gray-100 dark:bg-neutral-800 dark:hover:bg-neutral-700/60 border border-gray-200 dark:border-neutral-700 text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-all cursor-pointer flex items-center justify-center"
                   title="GitHub Profile"
                 >
                   <Github size={14} />
